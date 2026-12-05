@@ -28,7 +28,7 @@ export const PERIODICIDADES = [
 ]
 
 export function describirPeriodicidad(dias) {
-  if (!dias) return 'Sin definir'
+  if (!dias) return 'Periodicidad sin definir'
   const comun = PERIODICIDADES.find((p) => p.dias === dias)
   return comun ? comun.etiqueta : `Cada ${dias} días`
 }

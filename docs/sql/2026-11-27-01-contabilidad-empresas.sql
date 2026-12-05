@@ -45,8 +45,11 @@ create trigger precios_empresa_sello
 -- ---------------------------------------------------------------------------
 -- Una fila por empresa, y solo cuando contabilidad ya las definió: sin fila,
 -- las condiciones están "sin definir", que no es lo mismo que contado. Por eso
--- la periodicidad es obligatoria y el crédito no tiene default: quien guarda
--- tiene que haber dicho las dos cosas.
+-- el crédito no tiene default: quien guarda tiene que haberlo dicho.
+--
+-- La periodicidad sí puede quedar vacía ("No definido" en la pantalla): a
+-- veces ya se sabe el crédito de una empresa sin haber acordado cada cuánto se
+-- le factura. Ver 2026-12-05-02.
 --
 -- periodicidad_dias en días y no como lista cerrada: semanal, quincenal y
 -- mensual son 7, 15 y 30, y cualquier acuerdo raro ("cada 45 días") cabe sin
@@ -58,7 +61,7 @@ create trigger precios_empresa_sello
 
 create table if not exists empresas_facturacion (
   empresa_id bigint primary key references empresas(id) on delete cascade,
-  periodicidad_dias smallint not null check (periodicidad_dias > 0),
+  periodicidad_dias smallint check (periodicidad_dias > 0),
   tiene_credito boolean not null,
   cupo_credito numeric(14, 2) check (cupo_credito > 0),
   plazo_credito_dias smallint check (plazo_credito_dias > 0),

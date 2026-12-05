@@ -212,7 +212,15 @@ function Resumen({ empresa, condiciones, onIr }) {
         <p className="emp-conta__tarjeta-titulo">Facturación</p>
         {condiciones ? (
           <>
-            <p className="emp-conta__cifra">{describirPeriodicidad(condiciones.periodicidad_dias)}</p>
+            <p
+              className={
+                condiciones.periodicidad_dias
+                  ? 'emp-conta__cifra'
+                  : 'emp-conta__cifra emp-conta__cifra_vacia'
+              }
+            >
+              {describirPeriodicidad(condiciones.periodicidad_dias)}
+            </p>
             <Credito condiciones={condiciones} porCobrar={porCobrar} />
           </>
         ) : (

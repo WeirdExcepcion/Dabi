@@ -7,9 +7,14 @@ import './CondicionesFacturacion.css'
 
 const MAXIMO_DIAS = 365
 
+// "No definido" es una respuesta, no un olvido: permite guardar el crédito de
+// una empresa con la que todavía no se acordó cada cuánto se factura.
+const NO_DEFINIDO = 'no-definido'
+
 const OPCIONES_PERIODICIDAD = [
   ...PERIODICIDADES.map((p) => ({ id: String(p.dias), etiqueta: p.etiqueta })),
   { id: 'otra', etiqueta: 'Otra' },
+  { id: NO_DEFINIDO, etiqueta: 'No definido' },
 ]
 
 const OPCIONES_PAGO = [
@@ -17,12 +22,21 @@ const OPCIONES_PAGO = [
   { valor: true, etiqueta: 'Con crédito' },
 ]
 
-// La periodicidad se elige entre las comunes o "otra"; en la base es un número
-// de días, así que al abrir hay que saber a cuál de las dos corresponde.
-function periodicidadInicial(dias) {
-  if (!dias) return { opcion: '', otra: '' }
+// En la base la periodicidad es un número de días o null, así que al abrir hay
+// que saber a qué opción corresponde. Null con condiciones guardadas es "No
+// definido"; sin condiciones, todavía no se ha elegido nada.
+function periodicidadInicial(condiciones) {
+  if (!condiciones) return { opcion: '', otra: '' }
+  const dias = condiciones.periodicidad_dias
+  if (!dias) return { opcion: NO_DEFINIDO, otra: '' }
   if (PERIODICIDADES.some((p) => p.dias === dias)) return { opcion: String(dias), otra: '' }
   return { opcion: 'otra', otra: String(dias) }
+}
+
+// Lo contrario: de la opción elegida a lo que se guarda.
+function diasElegidos({ opcion, otra }) {
+  if (opcion === NO_DEFINIDO) return null
+  return Number(opcion === 'otra' ? otra : opcion)
 }
 
 function textoInicial(valor) {
@@ -36,7 +50,7 @@ function esEnteroEntre(texto, minimo, maximo) {
 
 function CondicionesFacturacion({ empresaId, condiciones, onGuardadas }) {
   const [periodicidad, setPeriodicidad] = useState(
-    () => periodicidadInicial(condiciones?.periodicidad_dias)
+    () => periodicidadInicial(condiciones)
   )
   // null mientras nadie lo haya dicho: sin condiciones guardadas no se da por
   // hecho que la empresa paga de contado.
@@ -64,7 +78,7 @@ function CondicionesFacturacion({ empresaId, condiciones, onGuardadas }) {
   const escribirPlazo = cambiar(setPlazo)
 
   function validar() {
-    if (periodicidad.opcion === '') return 'Elige cada cuánto se le factura.'
+    if (periodicidad.opcion === '') return 'Elige cada cuánto se le factura, o "No definido".'
     if (periodicidad.opcion === 'otra' && !esEnteroEntre(periodicidad.otra, 1, MAXIMO_DIAS)) {
       return `La periodicidad debe ser un número entero de días, entre 1 y ${MAXIMO_DIAS}.`
     }
@@ -90,13 +104,13 @@ function CondicionesFacturacion({ empresaId, condiciones, onGuardadas }) {
 
     setGuardando(true)
 
-    const dias = periodicidad.opcion === 'otra' ? periodicidad.otra : periodicidad.opcion
+    const dias = diasElegidos(periodicidad)
 
     // Sin crédito, cupo y plazo se mandan vacíos aunque el formulario los
     // tuviera escritos: la base no admite un cupo de un crédito que no existe.
     const datos = {
       empresa_id: empresaId,
-      periodicidad_dias: Number(dias),
+      periodicidad_dias: dias,
       tiene_credito: tieneCredito,
       cupo_credito: tieneCredito && cupo !== '' ? Number(cupo) : null,
       plazo_credito_dias: tieneCredito && plazo !== '' ? Number(plazo) : null,

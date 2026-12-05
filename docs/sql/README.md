@@ -53,3 +53,5 @@ al escribir estos archivos.
   `contabilidad_facturas`, que tienen que existir antes.
 - `2026-12-05-01-comerciales.sql`: lista de comerciales y el historial de
   quién atiende cada empresa. Solo se escribe con `asignar_comercial()`.
+- `2026-12-05-02-periodicidad-opcional.sql`: la periodicidad de facturación
+  puede quedar sin definir.
