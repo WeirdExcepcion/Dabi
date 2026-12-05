@@ -1,6 +1,35 @@
-export const VERSION_ACTUAL = '2026.08.21'
+export const VERSION_ACTUAL = '2026.12.05'
 
 export const NOVEDADES = [
+  {
+    version: '2026.12.05',
+    fecha: '5 de diciembre de 2026',
+    titulo: 'Carga masiva y comerciales',
+    cambios: [
+      { tipo: 'nuevo', texto: 'En Registro diario, el botón "Importar CSV" carga muchas matrículas de una vez desde un Excel guardado como CSV. Puedes descargar la plantilla con las columnas que espera.' },
+      { tipo: 'nuevo', texto: 'Antes de cargar ves una vista previa fila por fila: cuáles están listas, cuáles tienen algo que revisar y cuáles no se pueden cargar y por qué. Las que tienen errores se omiten; el resto se carga.' },
+      { tipo: 'nuevo', texto: 'Si el archivo trae un grupo o una empresa que no existe, puedes crearlos ahí mismo con su formulario de siempre, o elegir uno que ya esté. Los demás datos que no coincidan se eligen de la lista o se dejan vacíos.' },
+      { tipo: 'mejora', texto: 'Para un independiente escribe "independiente" en el NIT o en la empresa. También se reconoce cuando el NIT es la misma cédula del aprendiz.' },
+      { tipo: 'mejora', texto: 'El NIT se acepta con o sin dígito de verificación, y si trae el dígito se comprueba que sea correcto.' },
+      { tipo: 'mejora', texto: 'Si el archivo no trae las fechas del curso, se calculan con la duración del curso y la fecha de ingreso.' },
+      { tipo: 'mejora', texto: 'Un aprendiz que ya existe conserva sus datos: el archivo solo llena lo que estaba vacío.' },
+      { tipo: 'nuevo', texto: 'Cada empresa tiene ahora su comercial: la persona que la trajo y la atiende. Se asigna desde la ficha de la empresa, y si cambia queda el historial con fechas.' },
+    ],
+  },
+  {
+    version: '2026.08.27',
+    fecha: '27 de agosto de 2026',
+    titulo: 'Observaciones y documentos',
+    cambios: [
+      { tipo: 'nuevo', texto: 'Cada matrícula tiene un campo de observaciones para notas internas. Cambiarlo en una matrícula ya certificada no la manda a aprobación, porque no sale en el certificado.' },
+      { tipo: 'nuevo', texto: 'En Documentos hay un espacio "Otro" para permisos, aclaraciones o correos. Di de qué se trata en las observaciones.' },
+      { tipo: 'mejora', texto: 'Si el certificado previo es del SENA, basta con marcar la casilla: ya no cuenta como documento faltante.' },
+      { tipo: 'mejora', texto: 'En los aprendices de una empresa puedes buscar escribiendo primero el apellido.' },
+      { tipo: 'arreglo', texto: 'Director de operaciones y coordinador de procesos ya pueden aprobar y rechazar cambios. Antes veían los botones, pero no funcionaban.' },
+      { tipo: 'arreglo', texto: 'Una matrícula que ya está en una factura vigente no se puede eliminar. Si esa factura se anuló, sí.' },
+      { tipo: 'arreglo', texto: 'Se cerraron permisos internos que permitían saltarse la aprobación desde fuera del sistema.' },
+    ],
+  },
   {
     version: '2026.08.21',
     fecha: '21 de agosto de 2026',
@@ -109,9 +138,39 @@ export const NOVEDADES = [
   },
 ]
 
-export const VERSION_CONTABILIDAD = '2026.08.26'
+export const VERSION_CONTABILIDAD = '2026.12.05'
 
 export const NOVEDADES_CONTABILIDAD = [
+  {
+    version: '2026.12.05',
+    fecha: '5 de diciembre de 2026',
+    titulo: 'Empresas, estados de cobro y total de la factura',
+    cambios: [
+      { tipo: 'nuevo', texto: 'Nueva sección Empresas: cada empresa con cuántos aprendices faltan por facturar y cuánto debe, con IVA. Puedes ordenarlas por lo que falta facturar o por lo que se debe.' },
+      { tipo: 'nuevo', texto: 'Al pasar el puntero por una empresa aparece un borde a la izquierda: rojo si tiene algún curso por facturar, verde si ya está todo facturado.' },
+      { tipo: 'nuevo', texto: 'La ficha de cada empresa resume lo que falta por facturar, lo que se debe y lo pagado. Si tiene crédito con cupo, muestra cuánto le queda disponible o en cuánto lo superó.' },
+      { tipo: 'nuevo', texto: 'Condiciones: cada cuánto se le factura (semanal, quincenal, mensual, otra o "No definido") y si paga de contado o con crédito, con su cupo y su plazo.' },
+      { tipo: 'nuevo', texto: 'Tarifas: el precio de la empresa para cada curso. Es el valor que Diligenciar propone al facturar. Solo lo ve Contabilidad.' },
+      { tipo: 'nuevo', texto: 'Facturas: todas las de la empresa con su total con IVA. Si tiene plazo de pago, sale cuándo vence cada una y las vencidas en rojo.' },
+      { tipo: 'nuevo', texto: 'Aprendices: los cursos de la empresa filtrados por estado de cobro, y desde ahí mismo puedes diligenciarlos.' },
+      { tipo: 'nuevo', texto: 'Cada empresa muestra su comercial y quién la tuvo antes.' },
+      { tipo: 'mejora', texto: 'El estado de cada fila se lee por color: rojo sin facturar, amarillo facturado sin pagar y verde pagado. Al pasar el puntero la fila se resalta con el color de su estado.' },
+      { tipo: 'mejora', texto: 'Debajo del valor de cada aprendiz sale el total de su factura, para cuando una factura junta cursos con precios distintos. Al pasar el puntero ves cuántos aprendices cubre y el total con IVA.' },
+      { tipo: 'mejora', texto: 'Al diligenciar contra una factura que ya existe, ves cuánto suma hoy y en cuánto quedará al guardar.' },
+    ],
+  },
+  {
+    version: '2026.10.08',
+    fecha: '8 de octubre de 2026',
+    titulo: 'Diligenciar facturación',
+    cambios: [
+      { tipo: 'nuevo', texto: 'Desde el registro diario puedes diligenciar cada matrícula: número de factura, valor sin IVA, estado de pago, fecha, banco y observaciones.' },
+      { tipo: 'nuevo', texto: 'Mientras escribes el número, se sugieren las facturas que ya tiene la empresa. Si eliges una existente, el aprendiz se suma a ella.' },
+      { tipo: 'mejora', texto: 'El pago, el banco y las observaciones son de la factura completa: cambiarlos desde un aprendiz les aplica a todos los de esa factura.' },
+      { tipo: 'mejora', texto: 'Si un aprendiz estaba en otra factura y lo pasas a una nueva, se mueve, y el sistema te dice de cuál salió.' },
+      { tipo: 'mejora', texto: 'Ves el valor con IVA mientras escribes el valor sin IVA.' },
+    ],
+  },
   {
     version: '2026.08.26',
     fecha: '26 de agosto de 2026',
