@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 import { hoyISO, formatearFechaLarga } from '../../../lib/fechas'
-import { formatearPesos } from '../../../lib/dinero'
 import { estadoCobro, mensajeDiligenciado } from '../../../lib/facturacion'
 import Modal from '../../compartidos/Modal/Modal'
 import MarcaCobro from '../MarcaCobro/MarcaCobro'
+import ValorFactura from '../ValorFactura/ValorFactura'
 import Diligenciar from './Diligenciar/Diligenciar'
 import './RegistroContabilidad.css'
 
@@ -150,7 +150,7 @@ function RegistroContabilidad() {
                       <th className="conta-reg__th">Empresa</th>
                       <th className="conta-reg__th">Estado</th>
                       <th className="conta-reg__th">Factura</th>
-                      <th className="conta-reg__th">Valor</th>
+                      <th className="conta-reg__th conta-reg__th_cifra">Valor</th>
                       <th className="conta-reg__th" />
                     </tr>
                   </thead>
@@ -196,7 +196,7 @@ function RegistroContabilidad() {
                           </td>
 
                           <td className="conta-reg__td conta-reg__td_valor">
-                            {facturado ? formatearPesos(fila.valor_sin_iva) : '—'}
+                            <ValorFactura fila={fila} />
                           </td>
 
                           <td className="conta-reg__td conta-reg__td_accion">

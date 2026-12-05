@@ -37,7 +37,7 @@ function Diligenciar({ fila, onGuardada, onCancelar }) {
     async function cargarFacturas() {
       const { data, error: errorConsulta } = await supabase
         .from('contabilidad_facturas')
-        .select('id, numero, estado_pago, fecha_pago, entidad_bancaria, observaciones, total_aprendices, fecha_emision')
+        .select('id, numero, estado_pago, fecha_pago, entidad_bancaria, observaciones, total_aprendices, fecha_emision, valor_sin_iva')
         .eq('empresa_id', fila.empresa_id)
         .eq('estado', 'emitida')
         .order('fecha_emision', { ascending: false })
@@ -78,6 +78,19 @@ function Diligenciar({ fila, onGuardada, onCancelar }) {
 
   const valorNumero = Number(valor)
   const valorValido = valor !== '' && Number.isFinite(valorNumero) && valorNumero >= 0
+
+  // Cómo queda la factura elegida al guardar. Si este aprendiz ya estaba en
+  // ella (se está corrigiendo), su valor viejo sale y entra el nuevo; si no,
+  // se suma un renglón más.
+  const yaEstaba = existente !== undefined && fila.factura_id === existente.id
+  const proyeccion = existente && valorValido
+    ? {
+        aprendices: existente.total_aprendices + (yaEstaba ? 0 : 1),
+        total: Number(existente.valor_sin_iva)
+          - (yaEstaba ? Number(fila.valor_sin_iva || 0) : 0)
+          + valorNumero,
+      }
+    : null
 
   function cambiarEstadoPago(nuevo) {
     setEstadoPago(nuevo)
@@ -239,10 +252,22 @@ function Diligenciar({ fila, onGuardada, onCancelar }) {
               La factura {existente.numero} ya existe
             </p>
             <p className="conta-dil__aviso-texto">
-              Cubre {existente.total_aprendices}{' '}
-              {existente.total_aprendices === 1 ? 'aprendiz' : 'aprendices'}. El pago,
-              el banco y las observaciones son de la factura completa: lo que cambies
-              aquí les aplica a todos.
+              Hoy cubre {existente.total_aprendices}{' '}
+              {existente.total_aprendices === 1 ? 'aprendiz' : 'aprendices'} por{' '}
+              <strong>{formatearPesos(existente.valor_sin_iva)}</strong> sin IVA
+              ({formatearPesos(conIva(existente.valor_sin_iva))} con IVA).
+              {proyeccion && (
+                <>
+                  {' '}Al guardar quedará en{' '}
+                  <strong>{formatearPesos(proyeccion.total)}</strong> sin IVA
+                  ({formatearPesos(conIva(proyeccion.total))} con IVA), con{' '}
+                  {proyeccion.aprendices} {proyeccion.aprendices === 1 ? 'aprendiz' : 'aprendices'}.
+                </>
+              )}
+            </p>
+            <p className="conta-dil__aviso-texto">
+              El pago, el banco y las observaciones son de la factura completa: lo que
+              cambies aquí les aplica a todos.
             </p>
           </div>
         )}

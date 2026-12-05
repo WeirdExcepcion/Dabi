@@ -134,6 +134,10 @@
   white-space: nowrap;
 }
 
+.conta-reg__th_cifra {
+  text-align: right;
+}
+
 .conta-reg__td {
   padding: 14px 16px;
   font-family: var(--font-brand);

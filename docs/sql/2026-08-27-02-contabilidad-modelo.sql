@@ -278,7 +278,12 @@ select
   coalesce(fac.estado_pago, 'no_pago'::estado_pago) as estado_pago,
   fac.valor_sin_iva,
   -- El precio de la empresa manda; si no tiene, el del curso.
-  coalesce(pe.valor_sin_iva, pc.valor_sin_iva) as valor_sugerido
+  coalesce(pe.valor_sin_iva, pc.valor_sin_iva) as valor_sugerido,
+  -- La factura completa, no solo el renglón de este aprendiz: una factura
+  -- puede juntar cursos con precios distintos. Al final de la lista porque
+  -- se agregaron después (2026-12-05-03).
+  fac.total_sin_iva as total_factura_sin_iva,
+  fac.aprendices as aprendices_factura
 from matriculas m
 join aprendices a on a.id = m.aprendiz_id
 join grupos g on g.id = m.grupo_id
@@ -287,9 +292,14 @@ left join empresas e on e.id = m.empresa_id
 left join precios_empresa pe on pe.empresa_id = m.empresa_id and pe.curso_id = g.curso_id
 left join precios_curso pc on pc.curso_id = g.curso_id
 left join lateral (
-  select f.id, f.numero, f.estado_pago, fm.valor_sin_iva
+  select f.id, f.numero, f.estado_pago, fm.valor_sin_iva, t.total_sin_iva, t.aprendices
   from factura_matriculas fm
   join facturas f on f.id = fm.factura_id
+  cross join lateral (
+    select sum(r.valor_sin_iva) as total_sin_iva, count(*)::int as aprendices
+    from factura_matriculas r
+    where r.factura_id = f.id
+  ) t
   where fm.matricula_id = m.id
     and f.estado <> 'anulada'
   limit 1

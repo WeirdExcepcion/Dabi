@@ -1,0 +1,12 @@
+.valor-factura__propio,
+.valor-factura__total {
+  display: block;
+  white-space: nowrap;
+}
+
+.valor-factura__total {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--texto-secundario);
+  cursor: help;
+}

@@ -55,3 +55,5 @@ al escribir estos archivos.
   quién atiende cada empresa. Solo se escribe con `asignar_comercial()`.
 - `2026-12-05-02-periodicidad-opcional.sql`: la periodicidad de facturación
   puede quedar sin definir.
+- `2026-12-05-03-total-factura.sql`: `contabilidad_matriculas` trae el total
+  de la factura de cada matrícula y cuántos aprendices cubre.

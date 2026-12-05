@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../../../../lib/supabaseClient'
-import { formatearPesos } from '../../../../lib/dinero'
 import { formatearFechaCorta } from '../../../../lib/fechas'
 import { estadoCobro, mensajeDiligenciado } from '../../../../lib/facturacion'
 import { limpiarParaFiltro } from '../../../../lib/postgrest'
 import Modal from '../../../compartidos/Modal/Modal'
 import Paginacion from '../../../compartidos/Paginacion/Paginacion'
 import MarcaCobro from '../../MarcaCobro/MarcaCobro'
+import ValorFactura from '../../ValorFactura/ValorFactura'
 import Diligenciar from '../../RegistroContabilidad/Diligenciar/Diligenciar'
 import './MatriculasEmpresa.css'
 
@@ -189,7 +189,7 @@ function MatriculasEmpresa({ empresaId, filtro, onFiltro, onCambioCartera }) {
                       </td>
                       <td className="mat-emp__td mat-emp__td_factura">{fila.numero_factura || '—'}</td>
                       <td className="mat-emp__td mat-emp__td_cifra">
-                        {facturado ? formatearPesos(fila.valor_sin_iva) : '—'}
+                        <ValorFactura fila={fila} />
                       </td>
                       <td className="mat-emp__td mat-emp__td_accion">
                         <button
