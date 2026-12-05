@@ -1,17 +1,15 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useOutletContext } from 'react-router-dom'
 import { supabase } from '../../../../lib/supabaseClient'
+import { limpiarParaFiltro } from '../../../../lib/postgrest'
+import ComercialEmpresa from '../ComercialEmpresa/ComercialEmpresa'
 import './AprendicesEmpresa.css'
 
 const POR_PAGINA = 25
 
-// PostgREST separa los filtros de or() con comas y agrupa con paréntesis.
-function limpiarParaFiltro(texto) {
-  return texto.replace(/[,()]/g, ' ').trim()
-}
-
 function AprendicesEmpresa() {
   const { empresaId } = useParams()
+  const { perfil } = useOutletContext()
   const navegar = useNavigate()
 
   const [empresa, setEmpresa] = useState(null)
@@ -139,6 +137,8 @@ function AprendicesEmpresa() {
           {totalEmpresa} {totalEmpresa === 1 ? 'aprendiz' : 'aprendices'}
         </span>
       </header>
+
+      <ComercialEmpresa empresaId={empresa.id} rol={perfil.rol} />
 
       {totalEmpresa > 0 && (
         <div className="apr-emp__buscador">

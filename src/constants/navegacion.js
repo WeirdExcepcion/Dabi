@@ -48,4 +48,16 @@ export const SECCIONES_CONTABILIDAD = [
       'auxiliar-cont',
     ],
   },
+  {
+    ruta: '/contabilidad/empresas',
+    etiqueta: 'Empresas',
+    roles: [
+      'admin',
+      'gerente-general',
+      'director-operaciones',
+      'coordinador-procesos',
+      'contable',
+      'auxiliar-cont',
+    ],
+  },
 ]

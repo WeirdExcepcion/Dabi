@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../../../../lib/supabaseClient'
 import { hoyISO, formatearFechaCorta } from '../../../../lib/fechas'
 import { formatearPesos } from '../../../../lib/dinero'
+import { conIva } from '../../../../lib/facturacion'
 import './Diligenciar.css'
 
 // Mensajes que diligenciar_matricula lanza pensados para leerse tal cual. El
@@ -221,7 +222,7 @@ function Diligenciar({ fila, onGuardada, onCancelar }) {
             />
             {valorValido && (
               <p className="conta-dil__calculo">
-                Con IVA: {formatearPesos(Math.round(valorNumero * 1.19))}
+                Con IVA: {formatearPesos(conIva(valorNumero))}
               </p>
             )}
             {fila.valor_sugerido !== null && fila.valor_sugerido !== undefined && (

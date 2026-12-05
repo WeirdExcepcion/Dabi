@@ -1,0 +1,174 @@
+.mat-emp__controles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.mat-emp__busqueda {
+  flex: 1 1 260px;
+  max-width: 380px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--azul-acero);
+  border-radius: 6px;
+  font-family: var(--font-brand);
+  font-size: 14px;
+  color: var(--azul-medianoche);
+  background-color: var(--blanco);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mat-emp__busqueda:focus {
+  outline: none;
+  border-color: var(--ceruleo);
+  box-shadow: 0 0 0 3px rgba(3, 120, 168, 0.18);
+}
+
+.mat-emp__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mat-emp__filtro {
+  padding: 6px 14px;
+  border: 1.5px solid rgba(2, 17, 60, 0.12);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--texto-secundario);
+  font-family: var(--font-brand);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.mat-emp__filtro:hover {
+  border-color: var(--azul-acero);
+  color: var(--azul-medianoche);
+}
+
+.mat-emp__filtro_activo,
+.mat-emp__filtro_activo:hover {
+  border-color: var(--azul-primario);
+  background-color: var(--azul-primario);
+  color: var(--blanco);
+}
+
+.mat-emp__resumen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.mat-emp__conteo {
+  font-family: var(--font-brand);
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.mat-emp__aviso {
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 500;
+  color: #1F6E42;
+}
+
+.mat-emp__mensaje {
+  font-family: var(--font-brand);
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.mat-emp__tabla-wrap {
+  background-color: var(--blanco);
+  border: 1px solid rgba(2, 17, 60, 0.08);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.mat-emp__tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mat-emp__th {
+  padding: 12px 14px;
+  text-align: left;
+  font-family: var(--font-brand);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  border-bottom: 1px solid rgba(2, 17, 60, 0.08);
+  white-space: nowrap;
+}
+
+.mat-emp__th_cifra {
+  text-align: right;
+}
+
+.mat-emp__td {
+  padding: 11px 14px;
+  font-family: var(--font-brand);
+  font-size: 13px;
+  color: var(--azul-medianoche);
+  border-bottom: 1px solid rgba(2, 17, 60, 0.05);
+  vertical-align: middle;
+}
+
+.mat-emp__tabla tbody tr:last-child .mat-emp__td {
+  border-bottom: none;
+}
+
+.mat-emp__td_fecha,
+.mat-emp__td_factura {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.mat-emp__td_cifra {
+  font-family: var(--font-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mat-emp__td_accion {
+  text-align: right;
+}
+
+.mat-emp__nombre {
+  display: block;
+  font-weight: 500;
+}
+
+.mat-emp__documento {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.mat-emp__boton-fila {
+  padding: 7px 14px;
+  border: 1.5px solid var(--azul-acero);
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--azul-medianoche);
+  font-family: var(--font-brand);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mat-emp__boton-fila:hover {
+  border-color: var(--ceruleo);
+  background-color: var(--gris-niebla);
+}

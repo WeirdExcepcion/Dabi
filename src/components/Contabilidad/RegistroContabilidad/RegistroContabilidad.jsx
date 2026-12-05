@@ -2,25 +2,14 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 import { hoyISO, formatearFechaLarga } from '../../../lib/fechas'
 import { formatearPesos } from '../../../lib/dinero'
+import { estadoCobro, mensajeDiligenciado } from '../../../lib/facturacion'
 import Modal from '../../compartidos/Modal/Modal'
+import MarcaCobro from '../MarcaCobro/MarcaCobro'
 import Diligenciar from './Diligenciar/Diligenciar'
 import './RegistroContabilidad.css'
 
 const POR_PAGINA = 25
 const CLAVE_IDENTIDAD = 'dabi_conta_identidad_separada'
-
-// Un solo estado de cobro por fila, en orden de avance: sin factura vigente no
-// hay nada que cobrar todavía; con factura, está pagada o no.
-function estadoCobro(fila) {
-  if (fila.estado_facturacion !== 'facturado') return 'sin-facturar'
-  return fila.estado_pago === 'pago' ? 'pagado' : 'no-pagado'
-}
-
-const ETIQUETA_COBRO = {
-  'sin-facturar': 'Sin facturar',
-  'no-pagado': 'Facturado · No pagado',
-  pagado: 'Facturado · Pagado',
-}
 
 function RegistroContabilidad() {
   const [fecha, setFecha] = useState(hoyISO())
@@ -86,19 +75,7 @@ function RegistroContabilidad() {
   function alGuardar(resultado) {
     setDiligenciando(null)
     setVersion((v) => v + 1)
-
-    if (resultado?.movida_desde) {
-      setAviso(
-        `Se movió de la factura ${resultado.movida_desde} a la ${resultado.numero}.`
-      )
-    } else if (resultado?.creada) {
-      setAviso(`Se creó la factura ${resultado.numero}.`)
-    } else if (resultado?.numero) {
-      setAviso(
-        `Se agregó a la factura ${resultado.numero}, que ahora cubre ` +
-        `${resultado.total_aprendices} ${resultado.total_aprendices === 1 ? 'aprendiz' : 'aprendices'}.`
-      )
-    }
+    setAviso(mensajeDiligenciado(resultado))
   }
 
   const totalPaginas = Math.ceil(total / POR_PAGINA)
@@ -211,9 +188,7 @@ function RegistroContabilidad() {
                           <td className="conta-reg__td">{fila.empresa || '—'}</td>
 
                           <td className="conta-reg__td">
-                            <span className={`conta-reg__marca conta-reg__marca_${cobro}`}>
-                              {ETIQUETA_COBRO[cobro]}
-                            </span>
+                            <MarcaCobro estado={cobro} />
                           </td>
 
                           <td className="conta-reg__td conta-reg__td_identificacion">

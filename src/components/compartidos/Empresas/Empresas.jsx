@@ -1,45 +1,66 @@
 import { useState, useEffect } from 'react'
 import { useOutletContext, useNavigate } from 'react-router-dom'
 import { supabase } from '../../../lib/supabaseClient'
+import { limpiarParaFiltro } from '../../../lib/postgrest'
 import { PUEDE_CREAR_EMPRESAS, PUEDE_EDITAR_EMPRESAS, PUEDE_ELIMINAR_EMPRESAS } from '../../../constants/permisos'
 import { invalidarCatalogo } from '../../../lib/catalogos'
+import { formatearPesos } from '../../../lib/dinero'
 import { useCatalogos } from '../../../hooks/useCatalogos'
 import Modal from '../Modal/Modal'
 import Confirmacion from '../Confirmacion/Confirmacion'
 import FormularioEmpresa from './FormularioEmpresa/FormularioEmpresa'
 import './Empresas.css'
 
-// Fuera del componente: si se declarara dentro, sería un array nuevo en cada
-// render y useCatalogos volvería a disparar su efecto.
-const CATALOGOS_FILTROS = ['arls', 'sectores']
-
 const POR_PAGINA = 25
 
-const ORDENES = {
-  alfabetico: { columna: 'razon_social', ascendente: true },
-  recientes: { columna: 'created_at', ascendente: false },
-  antiguas: { columna: 'created_at', ascendente: true },
-  aprendices: { columna: 'total_aprendices', ascendente: false },
-}
-
-const CAMPOS = `
+const CAMPOS_BASE = `
   id, razon_social, nit, representante_legal, correo, telefono,
-  arl_id, sector_id, rut_path, activo, created_at, total_aprendices,
-  arls ( nombre ), sectores ( nombre )
+  arl_id, sector_id, rut_path, activo, created_at, total_aprendices
 `
 
-// PostgREST separa los filtros de or() con comas y agrupa con paréntesis, así
-// que esos caracteres dentro del término romperían la consulta.
-function limpiarParaFiltro(texto) {
-  return texto.replace(/[,()]/g, ' ').trim()
+// Una sola lista para los dos módulos. Cambia de dónde lee y qué muestra: la
+// cartera sale de contabilidad_empresas, que solo responde a los roles
+// contables, así que en Alturas ese dato ni siquiera viaja.
+// Los arrays de catálogos van aquí y no en el render: uno nuevo en cada render
+// haría que useCatalogos volviera a consultar.
+const VISTAS = {
+  alturas: {
+    eyebrow: 'Administración',
+    origen: 'empresas_con_conteo',
+    campos: `${CAMPOS_BASE}, arls ( nombre ), sectores ( nombre )`,
+    catalogos: ['arls', 'sectores'],
+    conArlYSector: true,
+    conCartera: false,
+  },
+  contabilidad: {
+    eyebrow: 'Contabilidad',
+    origen: 'contabilidad_empresas',
+    campos: `${CAMPOS_BASE}, por_facturar, valor_por_cobrar`,
+    catalogos: [],
+    conArlYSector: false,
+    conCartera: true,
+  },
 }
 
-function Empresas() {
+const ORDENES = {
+  alfabetico: { etiqueta: 'Orden alfabético', columna: 'razon_social', ascendente: true },
+  recientes: { etiqueta: 'Más recientes', columna: 'created_at', ascendente: false },
+  antiguas: { etiqueta: 'Más antiguas', columna: 'created_at', ascendente: true },
+  aprendices: { etiqueta: 'Más aprendices', columna: 'total_aprendices', ascendente: false },
+  porCobrar: { etiqueta: 'Más por cobrar', columna: 'valor_por_cobrar', ascendente: false, cartera: true },
+  porFacturar: { etiqueta: 'Más por facturar', columna: 'por_facturar', ascendente: false, cartera: true },
+}
+
+// modulo: 'alturas' o 'contabilidad'. Decide la vista y a qué ficha lleva
+// cada fila.
+function Empresas({ modulo }) {
   const { perfil } = useOutletContext()
   const navegar = useNavigate()
+  const vista = VISTAS[modulo]
 
-  const { catalogos } = useCatalogos(CATALOGOS_FILTROS)
-  const { arls, sectores } = catalogos
+  const { catalogos } = useCatalogos(vista.catalogos)
+  const arls = catalogos.arls || []
+  const sectores = catalogos.sectores || []
 
   const [empresas, setEmpresas] = useState([])
   const [total, setTotal] = useState(0)
@@ -49,6 +70,10 @@ function Empresas() {
   const [iniciando, setIniciando] = useState(true)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
+
+  // Subirlo vuelve a disparar las consultas después de crear, editar o
+  // eliminar, sin repetir la lógica de carga fuera de los efectos.
+  const [version, setVersion] = useState(0)
 
   const [mostrandoFormulario, setMostrandoFormulario] = useState(false)
   const [empresaEditando, setEmpresaEditando] = useState(null)
@@ -77,66 +102,86 @@ function Empresas() {
     return () => clearTimeout(temporizador)
   }, [busqueda])
 
-  async function obtenerEmpresas() {
-    setCargando(true)
-    setError('')
+  // La carga vive dentro del efecto para que sus dependencias estén a la
+  // vista. Con `vigente`, si se escribe rápido en el buscador y una respuesta
+  // vieja llega tarde, no pisa la nueva.
+  useEffect(() => {
+    let vigente = true
 
-    let consulta = supabase
-      .from('empresas_con_conteo')
-      .select(CAMPOS, { count: 'exact' })
+    async function cargar() {
+      setCargando(true)
+      setError('')
 
-    if (!verInactivas) consulta = consulta.eq('activo', true)
-    if (filtroArl) consulta = consulta.eq('arl_id', filtroArl)
-    if (filtroSector) consulta = consulta.eq('sector_id', filtroSector)
-    if (minAprendices) consulta = consulta.gte('total_aprendices', Number(minAprendices))
+      let consulta = supabase
+        .from(vista.origen)
+        .select(vista.campos, { count: 'exact' })
 
-    if (busquedaAplicada) {
-      const termino = limpiarParaFiltro(busquedaAplicada)
-      if (termino) {
-        consulta = consulta.or(`razon_social.ilike.%${termino}%,nit.ilike.%${termino}%`)
+      if (!verInactivas) consulta = consulta.eq('activo', true)
+      if (filtroArl) consulta = consulta.eq('arl_id', filtroArl)
+      if (filtroSector) consulta = consulta.eq('sector_id', filtroSector)
+      if (minAprendices) consulta = consulta.gte('total_aprendices', Number(minAprendices))
+
+      if (busquedaAplicada) {
+        const termino = limpiarParaFiltro(busquedaAplicada)
+        if (termino) {
+          consulta = consulta.or(`razon_social.ilike.%${termino}%,nit.ilike.%${termino}%`)
+        }
       }
+
+      // El id desempata: ordenando por cartera muchas empresas quedan en cero,
+      // y sin un orden fijo entre ellas una misma empresa podría salir en dos
+      // páginas o en ninguna.
+      const { columna, ascendente } = ORDENES[orden] || ORDENES.alfabetico
+      consulta = consulta
+        .order(columna, { ascending: ascendente })
+        .order('id', { ascending: true })
+
+      const desde = pagina * POR_PAGINA
+      const { data, error: errorConsulta, count } = await consulta.range(desde, desde + POR_PAGINA - 1)
+      if (!vigente) return
+
+      if (errorConsulta) {
+        setError('No se pudieron cargar las empresas')
+        console.error(errorConsulta.message)
+      } else {
+        setEmpresas(data || [])
+        setTotal(count || 0)
+      }
+
+      setCargando(false)
+      setIniciando(false)
     }
 
-    const { columna, ascendente } = ORDENES[orden] || ORDENES.alfabetico
-    consulta = consulta.order(columna, { ascending: ascendente })
+    cargar()
+    return () => {
+      vigente = false
+    }
+  }, [vista, busquedaAplicada, filtroArl, filtroSector, minAprendices, orden, verInactivas, pagina, version])
 
-    const desde = pagina * POR_PAGINA
-    const { data, error: errorConsulta, count } = await consulta.range(desde, desde + POR_PAGINA - 1)
+  useEffect(() => {
+    let vigente = true
 
-    if (errorConsulta) {
-      setError('No se pudieron cargar las empresas')
-      console.error(errorConsulta.message)
-    } else {
-      setEmpresas(data || [])
-      setTotal(count || 0)
+    async function contar() {
+      const [resActivas, resInactivas] = await Promise.all([
+        supabase.from(vista.origen).select('id', { count: 'exact', head: true }).eq('activo', true),
+        supabase.from(vista.origen).select('id', { count: 'exact', head: true }).eq('activo', false),
+      ])
+      if (!vigente) return
+
+      setConteos({
+        activas: resActivas.count || 0,
+        inactivas: resInactivas.count || 0,
+      })
     }
 
-    setCargando(false)
-    setIniciando(false)
-  }
-
-  async function obtenerConteos() {
-    const [resActivas, resInactivas] = await Promise.all([
-      supabase.from('empresas_con_conteo').select('id', { count: 'exact', head: true }).eq('activo', true),
-      supabase.from('empresas_con_conteo').select('id', { count: 'exact', head: true }).eq('activo', false),
-    ])
-    setConteos({
-      activas: resActivas.count || 0,
-      inactivas: resInactivas.count || 0,
-    })
-  }
-
-  useEffect(() => {
-    obtenerEmpresas()
-  }, [busquedaAplicada, filtroArl, filtroSector, minAprendices, orden, verInactivas, pagina])
-
-  useEffect(() => {
-    obtenerConteos()
-  }, [])
+    contar()
+    return () => {
+      vigente = false
+    }
+  }, [vista, version])
 
   function refrescar() {
-    obtenerEmpresas()
-    obtenerConteos()
+    setVersion((v) => v + 1)
   }
 
   function handleEmpresaCreada() {
@@ -215,7 +260,7 @@ function Empresas() {
     <section className="empresas">
       <header className="empresas__header">
         <div>
-          <p className="empresas__eyebrow">Administración</p>
+          <p className="empresas__eyebrow">{vista.eyebrow}</p>
           <h1 className="empresas__titulo">Empresas</h1>
         </div>
 
@@ -291,42 +336,47 @@ function Empresas() {
             value={orden}
             onChange={(e) => { setOrden(e.target.value); setPagina(0) }}
           >
-            <option value="alfabetico">Orden alfabético</option>
-            <option value="recientes">Más recientes</option>
-            <option value="antiguas">Más antiguas</option>
-            <option value="aprendices">Más aprendices</option>
+            {Object.entries(ORDENES)
+              .filter(([, o]) => !o.cartera || vista.conCartera)
+              .map(([id, o]) => (
+                <option key={id} value={id}>{o.etiqueta}</option>
+              ))}
           </select>
         </div>
 
-        <div className="empresas__filtro">
-          <label className="empresas__filtro-label" htmlFor="f_sector">Sector</label>
-          <select
-            id="f_sector"
-            className="empresas__filtro-select"
-            value={filtroSector}
-            onChange={(e) => { setFiltroSector(e.target.value); setPagina(0) }}
-          >
-            <option value="">Todos</option>
-            {sectores.map((s) => (
-              <option key={s.id} value={s.id}>{s.nombre}</option>
-            ))}
-          </select>
-        </div>
+        {vista.conArlYSector && (
+          <>
+            <div className="empresas__filtro">
+              <label className="empresas__filtro-label" htmlFor="f_sector">Sector</label>
+              <select
+                id="f_sector"
+                className="empresas__filtro-select"
+                value={filtroSector}
+                onChange={(e) => { setFiltroSector(e.target.value); setPagina(0) }}
+              >
+                <option value="">Todos</option>
+                {sectores.map((s) => (
+                  <option key={s.id} value={s.id}>{s.nombre}</option>
+                ))}
+              </select>
+            </div>
 
-        <div className="empresas__filtro">
-          <label className="empresas__filtro-label" htmlFor="f_arl">ARL</label>
-          <select
-            id="f_arl"
-            className="empresas__filtro-select"
-            value={filtroArl}
-            onChange={(e) => { setFiltroArl(e.target.value); setPagina(0) }}
-          >
-            <option value="">Todas</option>
-            {arls.map((a) => (
-              <option key={a.id} value={a.id}>{a.nombre}</option>
-            ))}
-          </select>
-        </div>
+            <div className="empresas__filtro">
+              <label className="empresas__filtro-label" htmlFor="f_arl">ARL</label>
+              <select
+                id="f_arl"
+                className="empresas__filtro-select"
+                value={filtroArl}
+                onChange={(e) => { setFiltroArl(e.target.value); setPagina(0) }}
+              >
+                <option value="">Todas</option>
+                {arls.map((a) => (
+                  <option key={a.id} value={a.id}>{a.nombre}</option>
+                ))}
+              </select>
+            </div>
+          </>
+        )}
 
         <div className="empresas__filtro empresas__filtro_corto">
           <label className="empresas__filtro-label" htmlFor="f_min">Mín. aprendices</label>
@@ -379,9 +429,19 @@ function Empresas() {
                   <th className="empresas__th">NIT</th>
                   <th className="empresas__th">Representante legal</th>
                   <th className="empresas__th">Teléfono</th>
-                  <th className="empresas__th">ARL</th>
-                  <th className="empresas__th">Sector</th>
+                  {vista.conArlYSector && (
+                    <>
+                      <th className="empresas__th">ARL</th>
+                      <th className="empresas__th">Sector</th>
+                    </>
+                  )}
                   <th className="empresas__th">Aprendices</th>
+                  {vista.conCartera && (
+                    <>
+                      <th className="empresas__th empresas__th_cartera">Por facturar</th>
+                      <th className="empresas__th empresas__th_cartera">Por cobrar</th>
+                    </>
+                  )}
                   <th className="empresas__th"></th>
                 </tr>
               </thead>
@@ -390,17 +450,45 @@ function Empresas() {
                   <tr
                     key={empresa.id}
                     className="empresas__fila"
-                    onClick={() => navegar(`/alturas/empresas/${empresa.id}`)}
+                    onClick={() => navegar(`/${modulo}/empresas/${empresa.id}`)}
                   >
                     <td className="empresas__td empresas__td_principal">{empresa.razon_social}</td>
                     <td className="empresas__td">{empresa.nit || '—'}</td>
                     <td className="empresas__td">{empresa.representante_legal || '—'}</td>
                     <td className="empresas__td">{empresa.telefono || '—'}</td>
-                    <td className="empresas__td">{empresa.arls?.nombre || '—'}</td>
-                    <td className="empresas__td">{empresa.sectores?.nombre || '—'}</td>
+                    {vista.conArlYSector && (
+                      <>
+                        <td className="empresas__td">{empresa.arls?.nombre || '—'}</td>
+                        <td className="empresas__td">{empresa.sectores?.nombre || '—'}</td>
+                      </>
+                    )}
                     <td className="empresas__td empresas__td_conteo">
                       {empresa.total_aprendices || 0}
                     </td>
+                    {vista.conCartera && (
+                      <>
+                        {/* En cero se muestra la raya: así lo que sí está
+                            pendiente salta a la vista. */}
+                        <td
+                          className={
+                            empresa.por_facturar > 0
+                              ? 'empresas__td empresas__td_cartera empresas__td_por-facturar'
+                              : 'empresas__td empresas__td_cartera'
+                          }
+                        >
+                          {empresa.por_facturar > 0 ? empresa.por_facturar : '—'}
+                        </td>
+                        <td
+                          className={
+                            Number(empresa.valor_por_cobrar) > 0
+                              ? 'empresas__td empresas__td_cartera empresas__td_por-cobrar'
+                              : 'empresas__td empresas__td_cartera'
+                          }
+                        >
+                          {Number(empresa.valor_por_cobrar) > 0 ? formatearPesos(empresa.valor_por_cobrar) : '—'}
+                        </td>
+                      </>
+                    )}
                     <td className="empresas__td empresas__td_acciones">
                       {puedeEditar && (
                         <button

@@ -8,6 +8,7 @@ const CONSULTAS = {
   cargos: () => supabase.from('cargos').select('id, nombre').eq('activo', true).order('nombre'),
   sectores: () => supabase.from('sectores').select('id, nombre').eq('activo', true).order('nombre'),
   nivelesEducativos: () => supabase.from('niveles_educativos').select('id, nombre').order('nombre'),
+  comerciales: () => supabase.from('comerciales').select('id, nombre').eq('activo', true).order('nombre'),
 }
 
 // Se guarda la promesa, no el resultado: dos componentes que pidan el mismo

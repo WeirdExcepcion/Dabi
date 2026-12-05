@@ -18,6 +18,7 @@ import Verificar from './Verificar/Verificar'
 import RutaModulo from './RutaModulo/RutaModulo'
 import Contabilidad from './Contabilidad/Contabilidad'
 import RegistroContabilidad from './Contabilidad/RegistroContabilidad/RegistroContabilidad'
+import EmpresaContable from './Contabilidad/EmpresaContable/EmpresaContable'
 import { FaltantesProvider } from '../context/FaltantesContext'
 import './App.css'
 
@@ -98,7 +99,7 @@ function App() {
           }
         >
           <Route index element={<Navigate to="/alturas/registro" replace />} />
-          <Route path="empresas" element={<Empresas />} />
+          <Route path="empresas" element={<Empresas modulo="alturas" />} />
           <Route path="empresas/:empresaId" element={<AprendicesEmpresa />} />
           <Route path="aprendices" element={<Aprendices />} />
           <Route path="aprendices/:aprendizId" element={<FichaAprendiz />} />
@@ -120,6 +121,8 @@ function App() {
         >
           <Route index element={<Navigate to="/contabilidad/registro" replace />} />
           <Route path="registro" element={<RegistroContabilidad />} />
+          <Route path="empresas" element={<Empresas modulo="contabilidad" />} />
+          <Route path="empresas/:empresaId" element={<EmpresaContable />} />
         </Route>
         </>
       ) : (

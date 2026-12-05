@@ -1,0 +1,142 @@
+.emp-conta__volver {
+  padding: 6px 0;
+  margin-bottom: 16px;
+  border: none;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.emp-conta__volver:hover {
+  color: var(--ceruleo);
+}
+
+.emp-conta__header {
+  margin-bottom: 22px;
+}
+
+.emp-conta__eyebrow {
+  font-family: var(--font-brand);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ceruleo);
+  margin: 0 0 6px;
+}
+
+.emp-conta__titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-brand);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--azul-medianoche);
+  margin: 0;
+}
+
+.emp-conta__inactiva {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: rgba(2, 17, 60, 0.07);
+  color: var(--texto-secundario);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.emp-conta__detalle {
+  font-family: var(--font-brand);
+  font-size: 13.5px;
+  color: var(--texto-secundario);
+  margin: 4px 0 0;
+}
+
+.emp-conta__mensaje {
+  font-family: var(--font-brand);
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+/* Cuatro tarjetas en fila; en el teléfono bajan a dos por fila. */
+.emp-conta__resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.emp-conta__tarjeta {
+  padding: 16px 18px;
+  background-color: var(--blanco);
+  border: 1px solid rgba(2, 17, 60, 0.08);
+  border-radius: 8px;
+}
+
+.emp-conta__tarjeta-titulo {
+  font-family: var(--font-brand);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  margin: 0 0 8px;
+}
+
+.emp-conta__cifra {
+  font-family: var(--font-brand);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--azul-medianoche);
+  margin: 0;
+}
+
+/* Los mismos colores del estado de cobro en el registro diario. */
+.emp-conta__cifra_por-facturar {
+  color: #8C1D18;
+}
+
+.emp-conta__cifra_por-cobrar {
+  color: #8A5200;
+}
+
+.emp-conta__cifra_pagado {
+  color: #1F6E42;
+}
+
+.emp-conta__cifra_vacia {
+  color: var(--texto-secundario);
+}
+
+.emp-conta__nota {
+  font-family: var(--font-brand);
+  font-size: 12px;
+  color: var(--texto-secundario);
+  margin: 4px 0 0;
+}
+
+.emp-conta__nota_excedida {
+  font-weight: 600;
+  color: #8C1D18;
+}
+
+.emp-conta__enlace {
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ceruleo);
+  font-family: var(--font-brand);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

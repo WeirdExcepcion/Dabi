@@ -42,5 +42,14 @@ El 03 va al final porque `eliminar_matricula` consulta las tablas de facturas
 que crea el 02. `plpgsql` no valida esas referencias al crear la función, así
 que invertir el orden no da error: falla al ejecutarse.
 
-`2026-10-08-01-correcciones-facturacion.sql` es lo único que la base viva
-todavía no tiene: dos fallos que salieron al escribir estos archivos.
+`2026-10-08-01-correcciones-facturacion.sql` corrige dos fallos que salieron
+al escribir estos archivos.
+
+## Después
+
+- `2026-10-08-01` y `2026-10-08-02`: correcciones y `diligenciar_matricula`.
+- `2026-11-27-01-contabilidad-empresas.sql`: condiciones de facturación,
+  cartera por empresa y tarifas. Depende de `empresas_con_conteo` y de
+  `contabilidad_facturas`, que tienen que existir antes.
+- `2026-12-05-01-comerciales.sql`: lista de comerciales y el historial de
+  quién atiende cada empresa. Solo se escribe con `asignar_comercial()`.

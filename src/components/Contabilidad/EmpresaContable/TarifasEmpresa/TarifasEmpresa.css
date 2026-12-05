@@ -1,0 +1,176 @@
+.tarifas__intro {
+  max-width: 720px;
+  font-family: var(--font-brand);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+  margin: 0 0 16px;
+}
+
+.tarifas__mensaje {
+  font-family: var(--font-brand);
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.tarifas__tabla-wrap {
+  background-color: var(--blanco);
+  border: 1px solid rgba(2, 17, 60, 0.08);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.tarifas__tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tarifas__th {
+  padding: 12px 14px;
+  text-align: left;
+  font-family: var(--font-brand);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  border-bottom: 1px solid rgba(2, 17, 60, 0.08);
+  white-space: nowrap;
+}
+
+.tarifas__th_cifra {
+  text-align: right;
+}
+
+.tarifas__td {
+  padding: 10px 14px;
+  font-family: var(--font-brand);
+  font-size: 13px;
+  color: var(--azul-medianoche);
+  border-bottom: 1px solid rgba(2, 17, 60, 0.05);
+  vertical-align: middle;
+}
+
+.tarifas__tabla tbody tr:last-child .tarifas__td {
+  border-bottom: none;
+}
+
+/* Lo que se va a guardar se distingue antes de guardarlo. */
+.tarifas__fila_cambiada {
+  background-color: rgba(3, 120, 168, 0.06);
+}
+
+.tarifas__td_curso {
+  font-weight: 500;
+}
+
+.tarifas__td_cifra {
+  font-family: var(--font-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tarifas__td_fecha {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+.tarifas__inactivo {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--texto-secundario);
+}
+
+.tarifas__input {
+  width: 160px;
+  padding: 8px 10px;
+  border: 1.5px solid rgba(2, 17, 60, 0.15);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--azul-medianoche);
+  background-color: var(--blanco);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarifas__input:focus {
+  outline: none;
+  border-color: var(--ceruleo);
+  box-shadow: 0 0 0 3px rgba(3, 120, 168, 0.18);
+}
+
+.tarifas__input_invalido,
+.tarifas__input_invalido:focus {
+  border-color: #B3261E;
+}
+
+.tarifas__quitar {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #8C1D18;
+}
+
+.tarifas__error {
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 500;
+  color: #8C1D18;
+  margin: 14px 0 0;
+}
+
+.tarifas__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tarifas__estado {
+  font-family: var(--font-brand);
+  font-size: 13px;
+  color: var(--texto-secundario);
+  margin: 0;
+}
+
+.tarifas__botones {
+  display: flex;
+  gap: 10px;
+}
+
+.tarifas__boton {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--azul-primario);
+  color: var(--blanco);
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tarifas__boton:hover:not(:disabled) {
+  background-color: var(--ceruleo);
+}
+
+.tarifas__boton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tarifas__boton_secundario {
+  border: 1.5px solid var(--azul-acero);
+  background-color: transparent;
+  color: var(--azul-medianoche);
+}
+
+.tarifas__boton_secundario:hover:not(:disabled) {
+  background-color: var(--gris-niebla);
+}

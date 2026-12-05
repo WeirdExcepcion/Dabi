@@ -1,0 +1,71 @@
+.fact-emp__mensaje {
+  font-family: var(--font-brand);
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.fact-emp__tabla-wrap {
+  background-color: var(--blanco);
+  border: 1px solid rgba(2, 17, 60, 0.08);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.fact-emp__tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fact-emp__th {
+  padding: 12px 14px;
+  text-align: left;
+  font-family: var(--font-brand);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  border-bottom: 1px solid rgba(2, 17, 60, 0.08);
+  white-space: nowrap;
+}
+
+.fact-emp__th_cifra {
+  text-align: right;
+}
+
+.fact-emp__td {
+  padding: 12px 14px;
+  font-family: var(--font-brand);
+  font-size: 13px;
+  color: var(--azul-medianoche);
+  border-bottom: 1px solid rgba(2, 17, 60, 0.05);
+  white-space: nowrap;
+}
+
+.fact-emp__tabla tbody tr:last-child .fact-emp__td {
+  border-bottom: none;
+}
+
+/* Una anulada se conserva para el rastro, pero no debe leerse como deuda. */
+.fact-emp__fila_anulada .fact-emp__td {
+  color: var(--texto-secundario);
+}
+
+.fact-emp__td_numero {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.fact-emp__td_cifra {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.fact-emp__td_total {
+  font-weight: 600;
+}
+
+.fact-emp__td_vencida {
+  font-weight: 600;
+  color: #8C1D18;
+}

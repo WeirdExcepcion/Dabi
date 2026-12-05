@@ -1,6 +1,11 @@
 // Con extensión, a diferencia del resto del proyecto: las pruebas corren este
 // archivo con node directamente, y node no resuelve imports sin ella.
 import { normalizar, digitoVerificacion } from './importarMatriculas.js'
+import { sumarDias } from './fechas.js'
+
+// Se sigue exportando desde aquí porque cargaImportacion y las pruebas lo
+// importan de este módulo; la implementación vive en fechas.
+export { sumarDias }
 
 // Campos opcionales que se cruzan con un catálogo. Solo cargo se puede crear:
 // ARL y EPS son listas cerradas por ley, y las demás no tienen hoy forma de
@@ -153,12 +158,6 @@ function preseleccion(sugerencias) {
 function buscarExacto(opciones, texto, campo = 'nombre') {
   const buscado = normalizar(texto)
   return opciones.find((o) => normalizar(o[campo]) === buscado) || null
-}
-
-export function sumarDias(iso, dias) {
-  const [anio, mes, dia] = iso.split('-').map(Number)
-  const fecha = new Date(Date.UTC(anio, mes - 1, dia + dias))
-  return fecha.toISOString().slice(0, 10)
 }
 
 function fechaCorta(iso) {

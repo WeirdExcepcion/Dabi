@@ -300,6 +300,30 @@
   text-align: center;
 }
 
+/* Solo en Contabilidad. Las cifras se alinean a la derecha para compararlas
+   de un vistazo, y el encabezado las acompaña. Los colores son los del estado de cobro del registro
+   diario: rojo lo que falta facturar, ámbar lo facturado sin pagar. */
+.empresas__th_cartera {
+  text-align: right;
+}
+
+.empresas__td_cartera {
+  font-family: var(--font-mono);
+  color: var(--texto-secundario);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.empresas__td_por-facturar {
+  font-weight: 600;
+  color: #8C1D18;
+}
+
+.empresas__td_por-cobrar {
+  font-weight: 600;
+  color: #8A5200;
+}
+
 .empresas__paginacion {
   display: flex;
   align-items: center;

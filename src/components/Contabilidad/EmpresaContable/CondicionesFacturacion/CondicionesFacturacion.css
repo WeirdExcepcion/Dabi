@@ -1,0 +1,172 @@
+.cond-fact {
+  max-width: 640px;
+  padding: 24px;
+  background-color: var(--blanco);
+  border: 1px solid rgba(2, 17, 60, 0.08);
+  border-radius: 8px;
+}
+
+.cond-fact__seccion {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* Sin línea divisoria: en un fieldset el borde superior pasa por detrás del
+   legend y lo corta. */
+.cond-fact__seccion + .cond-fact__seccion {
+  margin-top: 28px;
+}
+
+.cond-fact__legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-family: var(--font-brand);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ceruleo);
+}
+
+.cond-fact__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cond-fact__opcion {
+  padding: 8px 16px;
+  border: 1.5px solid rgba(2, 17, 60, 0.12);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--azul-medianoche);
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cond-fact__opcion:hover {
+  border-color: var(--azul-acero);
+}
+
+.cond-fact__opcion_activa,
+.cond-fact__opcion_activa:hover {
+  border-color: var(--azul-primario);
+  background-color: var(--azul-primario);
+  color: var(--blanco);
+}
+
+.cond-fact__ayuda {
+  font-family: var(--font-brand);
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+  margin: 14px 0 0;
+}
+
+.cond-fact__fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.cond-fact__campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 220px;
+}
+
+.cond-fact__campo_corto {
+  flex: 0 1 200px;
+}
+
+/* El de "otra" periodicidad va solo, debajo de las opciones. */
+.cond-fact__campo_suelto {
+  max-width: 200px;
+  margin-top: 12px;
+}
+
+.cond-fact__label {
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--azul-medianoche);
+  margin-bottom: 6px;
+}
+
+.cond-fact__input {
+  padding: 10px 12px;
+  border: 1.5px solid var(--azul-acero);
+  border-radius: 6px;
+  font-family: var(--font-brand);
+  font-size: 14px;
+  color: var(--azul-medianoche);
+  background-color: var(--blanco);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cond-fact__input:focus {
+  outline: none;
+  border-color: var(--ceruleo);
+  box-shadow: 0 0 0 3px rgba(3, 120, 168, 0.18);
+}
+
+.cond-fact__calculo {
+  font-family: var(--font-brand);
+  font-size: 12px;
+  color: var(--texto-secundario);
+  margin: 6px 0 0;
+}
+
+.cond-fact__error {
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 500;
+  color: #8C1D18;
+  margin: 20px 0 0;
+}
+
+.cond-fact__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(2, 17, 60, 0.08);
+}
+
+.cond-fact__sello {
+  font-family: var(--font-brand);
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+  margin: 0;
+}
+
+.cond-fact__boton {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--azul-primario);
+  color: var(--blanco);
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cond-fact__boton:hover:not(:disabled) {
+  background-color: var(--ceruleo);
+}
+
+.cond-fact__boton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
