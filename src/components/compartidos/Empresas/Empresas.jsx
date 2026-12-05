@@ -51,6 +51,16 @@ const ORDENES = {
   porFacturar: { etiqueta: 'Más por facturar', columna: 'por_facturar', ascendente: false, cartera: true },
 }
 
+// Solo en Contabilidad: el color del borde que aparece al pasar el puntero.
+// Basta un curso sin facturar para marcarla en rojo; si todo está facturado,
+// verde. Una empresa sin aprendices no tiene nada que facturar y no se marca.
+function claseFila(empresa, vista) {
+  if (!vista.conCartera || !empresa.total_aprendices) return 'empresas__fila'
+  return empresa.por_facturar > 0
+    ? 'empresas__fila empresas__fila_por-facturar'
+    : 'empresas__fila empresas__fila_facturada'
+}
+
 // modulo: 'alturas' o 'contabilidad'. Decide la vista y a qué ficha lleva
 // cada fila.
 function Empresas({ modulo }) {
@@ -449,7 +459,7 @@ function Empresas({ modulo }) {
                 {empresas.map((empresa) => (
                   <tr
                     key={empresa.id}
-                    className="empresas__fila"
+                    className={claseFila(empresa, vista)}
                     onClick={() => navegar(`/${modulo}/empresas/${empresa.id}`)}
                   >
                     <td className="empresas__td empresas__td_principal">{empresa.razon_social}</td>

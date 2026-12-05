@@ -294,6 +294,36 @@
   cursor: pointer;
 }
 
+/* Contabilidad: al pasar el puntero, un borde a la izquierda dice si a la
+   empresa le falta algo por facturar (rojo) o ya está todo facturado
+   (verde). Va como sombra interior de la primera celda: no ocupa espacio,
+   así que la tabla no se mueve al aparecer. */
+.empresas__fila_por-facturar {
+  --color-cartera: #C62828;
+}
+
+.empresas__fila_facturada {
+  --color-cartera: #1F8A4C;
+}
+
+.empresas__fila_por-facturar .empresas__td:first-child,
+.empresas__fila_facturada .empresas__td:first-child {
+  box-shadow: inset 0 0 0 transparent;
+  transition: box-shadow 0.18s ease;
+}
+
+.empresas__fila_por-facturar:is(:hover, :focus-within) .empresas__td:first-child,
+.empresas__fila_facturada:is(:hover, :focus-within) .empresas__td:first-child {
+  box-shadow: inset 4px 0 0 var(--color-cartera);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empresas__fila_por-facturar .empresas__td:first-child,
+  .empresas__fila_facturada .empresas__td:first-child {
+    transition: none;
+  }
+}
+
 .empresas__td_conteo {
   font-weight: 600;
   color: var(--azul-primario);
