@@ -317,6 +317,9 @@ comment on view contabilidad_matriculas is
 revoke all on contabilidad_matriculas from public, anon;
 grant select on contabilidad_matriculas to authenticated;
 
+-- La versión vigente de contabilidad_facturas, con el vencimiento, está en
+-- 2026-12-26-01: usa empresas_facturacion, que se crea después de este
+-- archivo, así que no puede ir aquí.
 drop view if exists contabilidad_facturas;
 
 create view contabilidad_facturas as

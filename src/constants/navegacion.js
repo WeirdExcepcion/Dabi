@@ -49,6 +49,18 @@ export const SECCIONES_CONTABILIDAD = [
     ],
   },
   {
+    ruta: '/contabilidad/facturas',
+    etiqueta: 'Facturas',
+    roles: [
+      'admin',
+      'gerente-general',
+      'director-operaciones',
+      'coordinador-procesos',
+      'contable',
+      'auxiliar-cont',
+    ],
+  },
+  {
     ruta: '/contabilidad/empresas',
     etiqueta: 'Empresas',
     roles: [

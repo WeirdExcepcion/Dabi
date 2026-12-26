@@ -57,3 +57,6 @@ al escribir estos archivos.
   puede quedar sin definir.
 - `2026-12-05-03-total-factura.sql`: `contabilidad_matriculas` trae el total
   de la factura de cada matrícula y cuántos aprendices cubre.
+- `2026-12-26-01-facturas-vista-general.sql`: vencimiento en
+  `contabilidad_facturas`, filtros y totales de la sección Facturas
+  (`buscar_facturas`, `resumen_facturas`) y `registrar_pago_factura()`.

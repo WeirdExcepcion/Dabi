@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../../../../lib/supabaseClient'
 import { formatearPesos } from '../../../../lib/dinero'
-import { formatearFechaCorta, hoyISO, sumarDias } from '../../../../lib/fechas'
-import MarcaCobro from '../../MarcaCobro/MarcaCobro'
+import { formatearFechaCorta } from '../../../../lib/fechas'
+import MarcaFactura from '../../MarcaCobro/MarcaFactura'
+import VenceFactura from '../../MarcaCobro/VenceFactura'
+import DetalleFactura from '../../DetalleFactura/DetalleFactura'
 import Paginacion from '../../../compartidos/Paginacion/Paginacion'
 import './FacturasEmpresa.css'
 
@@ -10,29 +12,21 @@ const POR_PAGINA = 25
 
 const CAMPOS = `
   id, numero, fecha_emision, estado, estado_pago, fecha_pago,
-  total_aprendices, valor_sin_iva, valor_total
+  total_aprendices, valor_sin_iva, valor_total, fecha_vencimiento, vencida
 `
 
-function marcaDeFactura(f) {
-  if (f.estado === 'anulada') return <MarcaCobro estado="anulada">Anulada</MarcaCobro>
-  if (f.estado_pago === 'pago') {
-    return (
-      <MarcaCobro estado="pagado">
-        Pagada{f.fecha_pago && ` · ${formatearFechaCorta(f.fecha_pago)}`}
-      </MarcaCobro>
-    )
-  }
-  return <MarcaCobro estado="no-pagado">No pagada</MarcaCobro>
-}
-
-// plazoDias: días que la empresa tiene para pagar (0 si es de contado), o null
-// si no hay con qué calcular el vencimiento. En ese caso la columna no sale.
-function FacturasEmpresa({ empresaId, plazoDias }) {
+// Las facturas de una empresa. El vencimiento viene calculado de la base con
+// las condiciones de la empresa, igual que en la sección Facturas.
+// onCambioCartera: registrar un pago cambia el resumen de la ficha.
+function FacturasEmpresa({ empresaId, onCambioCartera }) {
   const [facturas, setFacturas] = useState([])
   const [total, setTotal] = useState(0)
   const [pagina, setPagina] = useState(0)
   const [estado, setEstado] = useState('cargando')
   const [cargando, setCargando] = useState(true)
+
+  const [abierta, setAbierta] = useState(null)
+  const [version, setVersion] = useState(0)
 
   useEffect(() => {
     let vigente = true
@@ -65,14 +59,11 @@ function FacturasEmpresa({ empresaId, plazoDias }) {
     return () => {
       vigente = false
     }
-  }, [empresaId, pagina])
+  }, [empresaId, pagina, version])
 
   if (estado === 'cargando') return <p className="fact-emp__mensaje">Cargando…</p>
   if (estado === 'error') return <p className="fact-emp__mensaje">No se pudieron cargar las facturas.</p>
   if (total === 0) return <p className="fact-emp__mensaje">Esta empresa todavía no tiene facturas.</p>
-
-  const conVencimiento = plazoDias !== null
-  const hoy = hoyISO()
 
   return (
     <div className="fact-emp">
@@ -86,37 +77,31 @@ function FacturasEmpresa({ empresaId, plazoDias }) {
               <th className="fact-emp__th fact-emp__th_cifra">Sin IVA</th>
               <th className="fact-emp__th fact-emp__th_cifra">Total con IVA</th>
               <th className="fact-emp__th">Estado</th>
-              {conVencimiento && <th className="fact-emp__th">Vence</th>}
+              <th className="fact-emp__th">Vence</th>
             </tr>
           </thead>
           <tbody>
-            {facturas.map((f) => {
-              // Solo interesa cuándo vence lo que todavía se debe.
-              const pendiente = f.estado === 'emitida' && f.estado_pago === 'no_pago'
-              const vence = conVencimiento && pendiente ? sumarDias(f.fecha_emision, plazoDias) : null
-              const vencida = vence !== null && vence < hoy
-
-              return (
-                <tr
-                  key={f.id}
-                  className={f.estado === 'anulada' ? 'fact-emp__fila fact-emp__fila_anulada' : 'fact-emp__fila'}
-                >
-                  <td className="fact-emp__td fact-emp__td_numero">{f.numero}</td>
-                  <td className="fact-emp__td">{formatearFechaCorta(f.fecha_emision)}</td>
-                  <td className="fact-emp__td fact-emp__td_cifra">{f.total_aprendices}</td>
-                  <td className="fact-emp__td fact-emp__td_cifra">{formatearPesos(f.valor_sin_iva)}</td>
-                  <td className="fact-emp__td fact-emp__td_cifra fact-emp__td_total">
-                    {formatearPesos(f.valor_total)}
-                  </td>
-                  <td className="fact-emp__td">{marcaDeFactura(f)}</td>
-                  {conVencimiento && (
-                    <td className={vencida ? 'fact-emp__td fact-emp__td_vencida' : 'fact-emp__td'}>
-                      {vence ? `${formatearFechaCorta(vence)}${vencida ? ' · vencida' : ''}` : '—'}
-                    </td>
-                  )}
-                </tr>
-              )
-            })}
+            {facturas.map((f) => (
+              <tr
+                key={f.id}
+                className={f.estado === 'anulada' ? 'fact-emp__fila fact-emp__fila_anulada' : 'fact-emp__fila'}
+                tabIndex={0}
+                onClick={() => setAbierta(f.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') setAbierta(f.id)
+                }}
+              >
+                <td className="fact-emp__td fact-emp__td_numero">{f.numero}</td>
+                <td className="fact-emp__td">{formatearFechaCorta(f.fecha_emision)}</td>
+                <td className="fact-emp__td fact-emp__td_cifra">{f.total_aprendices}</td>
+                <td className="fact-emp__td fact-emp__td_cifra">{formatearPesos(f.valor_sin_iva)}</td>
+                <td className="fact-emp__td fact-emp__td_cifra fact-emp__td_total">
+                  {formatearPesos(f.valor_total)}
+                </td>
+                <td className="fact-emp__td"><MarcaFactura factura={f} /></td>
+                <td className="fact-emp__td"><VenceFactura factura={f} /></td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -127,6 +112,17 @@ function FacturasEmpresa({ empresaId, plazoDias }) {
         cargando={cargando}
         onCambio={setPagina}
       />
+
+      {abierta && (
+        <DetalleFactura
+          facturaId={abierta}
+          onCerrar={() => setAbierta(null)}
+          onCambio={() => {
+            setVersion((v) => v + 1)
+            onCambioCartera()
+          }}
+        />
+      )}
     </div>
   )
 }

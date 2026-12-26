@@ -1,0 +1,8 @@
+.vence-factura {
+  white-space: nowrap;
+}
+
+.vence-factura_vencida {
+  font-weight: 600;
+  color: #8C1D18;
+}

@@ -47,6 +47,16 @@
 }
 
 /* Una anulada se conserva para el rastro, pero no debe leerse como deuda. */
+.fact-emp__fila {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.fact-emp__fila:is(:hover, :focus-visible) {
+  outline: none;
+  background-color: var(--gris-niebla);
+}
+
 .fact-emp__fila_anulada .fact-emp__td {
   color: var(--texto-secundario);
 }
@@ -63,9 +73,4 @@
 
 .fact-emp__td_total {
   font-weight: 600;
-}
-
-.fact-emp__td_vencida {
-  font-weight: 600;
-  color: #8C1D18;
 }

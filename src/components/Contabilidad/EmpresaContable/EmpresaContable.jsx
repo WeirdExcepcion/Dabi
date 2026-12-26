@@ -23,15 +23,6 @@ const CAMPOS_EMPRESA = `
   por_facturar, valor_por_cobrar, valor_pagado
 `
 
-// Días que tiene la empresa para pagar una factura. Contado es cero: se debe
-// desde que se emite. Sin condiciones, o con crédito sin plazo, no hay fecha
-// de vencimiento que calcular.
-function plazoDePago(condiciones) {
-  if (!condiciones) return null
-  if (!condiciones.tiene_credito) return 0
-  return condiciones.plazo_credito_dias ?? null
-}
-
 function EmpresaContable() {
   const { empresaId } = useParams()
   const { perfil } = useOutletContext()
@@ -143,7 +134,10 @@ function EmpresaContable() {
       {pestana === 'tarifas' && <TarifasEmpresa empresaId={empresa.id} />}
 
       {pestana === 'facturas' && (
-        <FacturasEmpresa empresaId={empresa.id} plazoDias={plazoDePago(condiciones)} />
+        <FacturasEmpresa
+          empresaId={empresa.id}
+          onCambioCartera={() => setVersion((v) => v + 1)}
+        />
       )}
 
       {pestana === 'aprendices' && (

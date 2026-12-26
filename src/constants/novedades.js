@@ -138,9 +138,22 @@ export const NOVEDADES = [
   },
 ]
 
-export const VERSION_CONTABILIDAD = '2026.12.05'
+export const VERSION_CONTABILIDAD = '2026.12.26'
 
 export const NOVEDADES_CONTABILIDAD = [
+  {
+    version: '2026.12.26',
+    fecha: '26 de diciembre de 2026',
+    titulo: 'Vista general de facturas',
+    cambios: [
+      { tipo: 'nuevo', texto: 'Nueva sección Facturas: todas las facturas de todas las empresas, de la más reciente a la más antigua.' },
+      { tipo: 'nuevo', texto: 'Puedes filtrar por fechas de emisión, por estado (por cobrar, pagadas, anuladas), ver solo las vencidas y buscar por número, empresa o NIT.' },
+      { tipo: 'nuevo', texto: 'Arriba ves cuánto suma lo que estás filtrando: facturado, por cobrar, vencido y pagado, con IVA.' },
+      { tipo: 'nuevo', texto: 'Al abrir una factura ves sus aprendices, cursos y valores, y puedes registrar el pago de la factura completa sin ir aprendiz por aprendiz.' },
+      { tipo: 'mejora', texto: 'En la ficha de cada empresa, las facturas también se abren con su detalle y su pago.' },
+      { tipo: 'mejora', texto: 'Una factura vence según las condiciones de su empresa: de contado, el día que se emite; con crédito, después de su plazo. Si no hay plazo definido, no se marca vencida.' },
+    ],
+  },
   {
     version: '2026.12.05',
     fecha: '5 de diciembre de 2026',
