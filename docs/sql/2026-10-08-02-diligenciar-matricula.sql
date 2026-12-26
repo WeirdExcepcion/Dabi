@@ -14,6 +14,7 @@
 -- cual.
 
 
+-- La versión vigente, con el número opcional, está en 2026-12-26-02.
 create or replace function public.diligenciar_matricula(
   p_matricula_id bigint,
   p_numero text,

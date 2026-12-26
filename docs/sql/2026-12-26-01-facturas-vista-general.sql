@@ -28,6 +28,8 @@
 -- Esta versión no puede ir en 2026-08-27-02, porque usa empresas_facturacion,
 -- que se crea después. Allá queda una nota apuntando aquí.
 
+-- La versión vigente, que deja fuera las facturas sin número, está en
+-- 2026-12-26-02.
 create or replace view contabilidad_facturas as
 select
   f.id,

@@ -60,3 +60,7 @@ al escribir estos archivos.
 - `2026-12-26-01-facturas-vista-general.sql`: vencimiento en
   `contabilidad_facturas`, filtros y totales de la sección Facturas
   (`buscar_facturas`, `resumen_facturas`) y `registrar_pago_factura()`.
+- `2026-12-26-02-factura-sin-numero.sql`: diligenciar sin número de factura y
+  ponérselo después a varios a la vez (`numerar_matriculas()`). Trae las
+  versiones vigentes de las tres vistas de contabilidad y de
+  `diligenciar_matricula`.

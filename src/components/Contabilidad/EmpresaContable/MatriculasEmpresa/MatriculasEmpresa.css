@@ -172,3 +172,119 @@
   border-color: var(--ceruleo);
   background-color: var(--gris-niebla);
 }
+
+.mat-emp__pista {
+  font-family: var(--font-brand);
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+}
+
+.mat-emp__th_marca,
+.mat-emp__td_marca {
+  width: 36px;
+  padding-right: 0;
+}
+
+.mat-emp__casilla {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--azul-primario);
+  cursor: pointer;
+}
+
+/* Lo marcado se distingue de lo que no, antes de ponerle el número. */
+.mat-emp__fila_marcada {
+  background-color: rgba(3, 120, 168, 0.06);
+}
+
+.mat-emp__numerar {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background-color: var(--blanco);
+  border: 1.5px solid var(--azul-primario);
+  border-radius: 8px;
+}
+
+.mat-emp__numerar-resumen {
+  font-family: var(--font-brand);
+  font-size: 13px;
+  color: var(--azul-medianoche);
+  margin: 0 0 10px;
+}
+
+.mat-emp__numerar-campos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mat-emp__numerar-label {
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--azul-medianoche);
+}
+
+.mat-emp__numerar-input {
+  flex: 0 1 200px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--azul-acero);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--azul-medianoche);
+  background-color: var(--blanco);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mat-emp__numerar-input:focus {
+  outline: none;
+  border-color: var(--ceruleo);
+  box-shadow: 0 0 0 3px rgba(3, 120, 168, 0.18);
+}
+
+.mat-emp__numerar-boton {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--azul-primario);
+  color: var(--blanco);
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.mat-emp__numerar-boton:hover:not(:disabled) {
+  background-color: var(--ceruleo);
+}
+
+.mat-emp__numerar-boton:disabled,
+.mat-emp__numerar-cancelar:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.mat-emp__numerar-cancelar {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--texto-secundario);
+  font-family: var(--font-brand);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mat-emp__numerar-error {
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 500;
+  color: #8C1D18;
+  margin: 10px 0 0;
+}

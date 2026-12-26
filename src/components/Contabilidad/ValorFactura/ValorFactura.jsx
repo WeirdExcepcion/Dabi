@@ -6,9 +6,12 @@ import './ValorFactura.css'
 // puede juntar cursos con precios distintos, así que el valor de uno solo no
 // dice cuánto se le cobró a la empresa.
 // Si la factura es solo de este aprendiz el total sería la misma cifra, y no
-// se repite.
+// se repite. Sin número todavía no hay factura que sumar: solo su valor.
 function ValorFactura({ fila }) {
-  if (fila.estado_facturacion !== 'facturado') return '—'
+  if (fila.estado_facturacion === 'pendiente') return '—'
+  if (fila.estado_facturacion === 'sin_numero') {
+    return <span className="valor-factura__propio">{formatearPesos(fila.valor_sin_iva)}</span>
+  }
 
   const total = Number(fila.total_factura_sin_iva)
   const n = fila.aprendices_factura

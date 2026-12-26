@@ -18,10 +18,12 @@ function Diligenciar({ fila, onGuardada, onCancelar }) {
     const inicial = fila.valor_sin_iva ?? fila.valor_sugerido
     return inicial === null || inicial === undefined ? '' : String(inicial)
   })
+  // Lo que ya tenía guardado su factura, con o sin número. Si después se
+  // apunta a otra factura que ya existe, el efecto de abajo trae la de esa.
   const [estadoPago, setEstadoPago] = useState(fila.estado_pago || 'no_pago')
-  const [fechaPago, setFechaPago] = useState('')
-  const [banco, setBanco] = useState('')
-  const [observaciones, setObservaciones] = useState('')
+  const [fechaPago, setFechaPago] = useState(fila.fecha_pago || '')
+  const [banco, setBanco] = useState(fila.entidad_bancaria || '')
+  const [observaciones, setObservaciones] = useState(fila.observaciones_factura || '')
 
   const [facturas, setFacturas] = useState([])
   // Qué factura ya se volcó a los campos, para no pisar lo que el contable
@@ -99,11 +101,6 @@ function Diligenciar({ fila, onGuardada, onCancelar }) {
 
   async function guardar() {
     setError('')
-
-    if (numero.trim() === '') {
-      setError('Escribe el número de factura')
-      return
-    }
 
     if (!valorValido) {
       setError('El valor sin IVA debe ser un número positivo')
@@ -188,7 +185,7 @@ function Diligenciar({ fila, onGuardada, onCancelar }) {
 
         <div className="conta-dil__fila">
           <div className="conta-dil__campo">
-            <label className="conta-dil__label" htmlFor="dil_numero">Número *</label>
+            <label className="conta-dil__label" htmlFor="dil_numero">Número</label>
             <input
               id="dil_numero"
               type="text"
@@ -198,6 +195,15 @@ function Diligenciar({ fila, onGuardada, onCancelar }) {
               placeholder="FE-1234"
               autoComplete="off"
             />
+
+            {/* Las facturas no se emiten el mismo día: sin número se guarda
+                lo que ya se sabe, y el número se pone cuando exista. */}
+            {buscado === '' && (
+              <p className="conta-dil__nota">
+                Si aún no hay factura, déjalo vacío: se guardan el valor y el pago, y el
+                número se pone después, también a varios a la vez desde la empresa.
+              </p>
+            )}
 
             {sugerencias.length > 0 && (
               <ul className="conta-dil__sugerencias">

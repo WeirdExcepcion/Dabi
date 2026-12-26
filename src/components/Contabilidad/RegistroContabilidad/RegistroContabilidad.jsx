@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
 import { hoyISO, formatearFechaLarga } from '../../../lib/fechas'
-import { estadoCobro, mensajeDiligenciado } from '../../../lib/facturacion'
+import { accionFila, estadoCobro, etiquetaCobro, mensajeDiligenciado } from '../../../lib/facturacion'
 import Modal from '../../compartidos/Modal/Modal'
 import MarcaCobro from '../MarcaCobro/MarcaCobro'
 import ValorFactura from '../ValorFactura/ValorFactura'
@@ -156,7 +156,6 @@ function RegistroContabilidad() {
                   </thead>
                   <tbody>
                     {filas.map((fila) => {
-                      const facturado = fila.estado_facturacion === 'facturado'
                       const cobro = estadoCobro(fila)
 
                       return (
@@ -188,7 +187,7 @@ function RegistroContabilidad() {
                           <td className="conta-reg__td">{fila.empresa || '—'}</td>
 
                           <td className="conta-reg__td">
-                            <MarcaCobro estado={cobro} />
+                            <MarcaCobro estado={cobro}>{etiquetaCobro(fila)}</MarcaCobro>
                           </td>
 
                           <td className="conta-reg__td conta-reg__td_identificacion">
@@ -208,7 +207,7 @@ function RegistroContabilidad() {
                                 setDiligenciando(fila)
                               }}
                             >
-                              {facturado ? 'Corregir' : 'Diligenciar'}
+                              {accionFila(fila)}
                             </button>
                           </td>
                         </tr>

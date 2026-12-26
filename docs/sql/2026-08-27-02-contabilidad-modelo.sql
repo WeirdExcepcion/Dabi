@@ -251,6 +251,8 @@ create policy "Contabilidad gestiona tarifas por empresa" on precios_empresa for
 -- Siempre drop antes de create cuando cambie la lista de columnas:
 -- create or replace view no deja insertar una columna en medio ni reordenar.
 
+-- La versión vigente de contabilidad_matriculas, con el estado 'sin_numero'
+-- y los datos de pago de la factura, está en 2026-12-26-02.
 drop view if exists contabilidad_matriculas;
 
 create view contabilidad_matriculas as

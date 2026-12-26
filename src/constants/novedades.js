@@ -152,6 +152,9 @@ export const NOVEDADES_CONTABILIDAD = [
       { tipo: 'nuevo', texto: 'Al abrir una factura ves sus aprendices, cursos y valores, y puedes registrar el pago de la factura completa sin ir aprendiz por aprendiz.' },
       { tipo: 'mejora', texto: 'En la ficha de cada empresa, las facturas también se abren con su detalle y su pago.' },
       { tipo: 'mejora', texto: 'Una factura vence según las condiciones de su empresa: de contado, el día que se emite; con crédito, después de su plazo. Si no hay plazo definido, no se marca vencida.' },
+      { tipo: 'nuevo', texto: 'El número de factura ya no es obligatorio al diligenciar: si la factura todavía no se ha emitido, se guardan el valor y el pago, y el aprendiz queda como "Sin número".' },
+      { tipo: 'nuevo', texto: 'Cuando se emite la factura, en la pestaña Aprendices de la empresa marcas a los que están sin número, escribes el número una vez y quedan todos en esa factura con sus valores.' },
+      { tipo: 'mejora', texto: 'Un aprendiz sin número sigue contando como por facturar, y su valor no suma en lo facturado hasta que tenga número.' },
     ],
   },
   {

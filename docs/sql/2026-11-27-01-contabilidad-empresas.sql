@@ -104,6 +104,8 @@ create policy "Contabilidad gestiona condiciones" on empresas_facturacion for al
 -- debe de verdad y contra lo que se compara el cupo de crédito. Las facturas
 -- anuladas no cuentan para nada.
 
+-- La versión vigente de contabilidad_empresas, que cuenta como por facturar a
+-- los diligenciados sin número, está en 2026-12-26-02.
 drop view if exists contabilidad_empresas;
 
 create view contabilidad_empresas as
